@@ -19,3 +19,17 @@ to Git.
 helm lint .
 helm template fund-management . --namespace fund-management
 ```
+
+## Runtime configuration
+
+The default release matches the deployed services. MCP, telemetry export and
+Gmail Pub/Sub are opt-in. Gmail polling uses the existing backend runtime
+Secret. Supply FUND_GMAIL_ENABLED, FUND_GMAIL_POLLING_ENABLED,
+FUND_GMAIL_EVENT_ENABLED, FUND_GMAIL_BATCH_POLL_INTERVAL_MS and the Gmail
+OAuth settings listed in templates/backend.yaml. Set FUND_SSO_ISSUER in the
+same Secret for Keycloak. Keep credentials and encryption keys outside Git.
+Restart the backend after the Secret has synced because it reads environment
+variables at startup.
+
+To enable Pub/Sub separately, set backend.gmailPubsub.enabled, supply a topic
+in the OAuth client's project and provision the referenced token Secret.

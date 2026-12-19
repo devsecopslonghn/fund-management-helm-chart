@@ -19,15 +19,15 @@ backend:
     tag: b6c206c94f114af3fe5ee4f7771c0f9ecb4e9cf5@sha256:2d3f19f8e4ccb91477bd4fe1a9b432ba69c9799a4320be9d5520782d418f2836
     pullPolicy: IfNotPresent
   observability:
-    enabled: true
+    enabled: false
     endpoint: http://collector.observability-dev.svc.cluster.local:4317
     environment: dev
     traceSampling: "0.10"
   runtimeSecret: fund-management-runtime
   adminSecret: fund-management-admin
   gmailPubsub:
-    enabled: true
-    topicName: projects/fund-management-prod/topics/fund-management-gmail-events
+    enabled: false
+    topicName: ""
     secretName: fund-management-gmail-pubsub
   replicas: 2
   scheduling:
@@ -49,7 +49,7 @@ backend:
     limits: {cpu: 500m, memory: 768Mi, ephemeral-storage: 256Mi}
 
 mcp:
-  enabled: true
+  enabled: false
   image:
     repository: ghcr.io/devsecopslonghn/fund-management-mcp
     tag: 59f3d51f5fddbc768df33288ff73d0a5a96e5562@sha256:3272271d6a6c7eee7def7c7c4c10500b7158f2de21aa3f7027d112ba2bca06bb

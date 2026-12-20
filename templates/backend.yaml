@@ -74,6 +74,10 @@ spec:
             - {name: FUND_GMAIL_PUSH_EMAIL, value: {{ .Values.backend.gmailPubsub.pushEmail | quote }}}
             - {name: FUND_GMAIL_PUSH_AUDIENCE, value: {{ printf "https://%s/api/v1/integrations/gmail/pubsub" .Values.frontend.domain | quote }}}
             - {name: FUND_GMAIL_WATCH_RENEWAL_HOURS, value: "144"}
+            # Keep registration clear of startup reconciliation and the first batch tick.
+            - {name: FUND_GMAIL_WATCH_RENEWAL_INITIAL_DELAY_MS, value: "60000"}
+            - {name: FUND_GMAIL_WATCH_RENEWAL_TICK_MS, value: "300000"}
+            - {name: FUND_GMAIL_POLL_INITIAL_DELAY_MS, value: "120000"}
             {{- else }}
             - name: FUND_GMAIL_PUBSUB_SHARED_TOKEN
               valueFrom:

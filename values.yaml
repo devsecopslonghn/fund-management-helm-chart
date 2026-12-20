@@ -28,6 +28,7 @@ backend:
   gmailPubsub:
     enabled: false
     topicName: ""
+    pushEmail: ""
     secretName: fund-management-gmail-pubsub
   replicas: 2
   scheduling:

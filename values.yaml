@@ -6,7 +6,7 @@ frontend:
   domain: quybpdev.apps.drgdevlab.com
   image:
     repository: ghcr.io/devsecopslonghn/fund-management-frontend
-    tag: 43908a8fe009bb85bde13808d0c5f56fbca1fce7@sha256:6117906b83cb0cd95c65ffe01dada814b974644a82e4e79c607e996631b505e3
+    tag: 91bcd28d7ec2199f8026a558c479441f3a5c4f55@sha256:cef21de9d9f3ee89c20cffc0cbb2b3c074a5b296eb8e2f38e6d041d8ac7bf75b
     pullPolicy: IfNotPresent
   replicas: 1
   resources:

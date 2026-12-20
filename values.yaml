@@ -16,7 +16,7 @@ frontend:
 backend:
   image:
     repository: ghcr.io/devsecopslonghn/fund-management-backend
-    tag: 5619e0d9d173a503b393de7fc052b984d2be00e9@sha256:fc5a9bc07bf3ed332325feecb2141b839e1aa3259de848b7fe4278102ea86e65
+    tag: c4e792d6cb9b4df6dbf8cce59a1a1d425fd7863a@sha256:a2d16be3b234c93091b2b39989ed73d869e6b5500c2d48953e2f26e7108d7946
     pullPolicy: IfNotPresent
   observability:
     enabled: false
